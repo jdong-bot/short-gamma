@@ -53,6 +53,7 @@ export function pathGenerator(model, seed = 1) {
   const { uniform, gaussian } = random(seed)
   const dt = time/steps, orthogonal = Math.sqrt(1-rho*rho)
   const drift = rate - yieldRate - intensity*Math.expm1(mean + sd*sd/2)
+  if (intensity*dt > 100000) throw new RangeError('Reduce expected jumps per step')
   if (!Number.isFinite(drift)) throw new RangeError('Jump drift overflow')
   return () => {
     const path = new Float64Array(steps+1)

@@ -23,8 +23,15 @@ const xBar = xs.reduce((s,x) => s+x,0)/xs.length
 const slope = clocks.reduce((s,r,i) => s + (xs[i]-xBar)*Math.log(r.grossSd.value),0)
   / xs.reduce((s,x) => s+(x-xBar)**2,0)
 const price = vol => blackScholes({ ...sale, spot: model.spot, vol }).price
+const daily = baseline.rows[0]
+const band = baseline.rows.find(r => r.policy.band === .05)
+const reduction = -band.vsFirst.es05.value
+const halfWidth = 1.96 * band.vsFirst.es05.se
 const results = {
   simulated: true,
+  finding: `In the worst 5% of simulations, average net loss per option fell from $${daily.es05.value.toFixed(3)} with daily hedging to $${band.es05.value.toFixed(3)} with a 0.05 delta band. Both rules lost money on average.`,
+  tailLossReduction: { value: reduction, pairedSE: band.vsFirst.es05.se,
+    monteCarlo95: [reduction-halfWidth, reduction+halfWidth] },
   units: 'Dollars per one-share option except trades and slope. SE across independent paths. ES is positive for losses.',
   comparison: 'vsFirst is row minus first policy on paired paths. Costs include entry and liquidation.',
   premium: price(.2), slope, fitIntervals: clocks.map(r => model.steps/r.policy.every),

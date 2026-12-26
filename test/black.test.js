@@ -66,3 +66,15 @@ test('IV flags invalid quotes and unidentifiable boundaries', () => {
   assert.equal(iv(quote, bs({ ...quote, vol: 0 }).price).vol, 0)
   assert.equal(iv({ ...quote, type: 'put' }, 40).reason, 'outside-bounds')
 })
+
+test('deep out-of-the-money quotes retain invertible tail value', () => {
+  for (const time of [1e-7, 1/365, .1, 1, 5]) {
+    for (const m of [-30, -12, -6, 6, 12, 30]) {
+      const vol = .45, strike = 100*Math.exp(m*vol*Math.sqrt(time))
+      const q = { time, strike, spot: 100, type: m > 0 ? 'call' : 'put' }
+      const price = bs({ ...q,vol }).price
+      assert.ok(price > 0)
+      close(iv(q, price).vol,vol,1e-9)
+    }
+  }
+})

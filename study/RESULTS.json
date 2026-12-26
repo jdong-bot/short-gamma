@@ -1,5 +1,14 @@
 {
   "simulated": true,
+  "finding": "In the worst 5% of simulations, average net loss per option fell from $1.194 with daily hedging to $0.894 with a 0.05 delta band. Both rules lost money on average.",
+  "tailLossReduction": {
+    "value": 0.3007984382,
+    "pairedSE": 0.006815962931,
+    "monteCarlo95": [
+      0.2874391508,
+      0.3141577255
+    ]
+  },
   "units": "Dollars per one-share option except trades and slope. SE across independent paths. ES is positive for losses.",
   "comparison": "vsFirst is row minus first policy on paired paths. Costs include entry and liquidation.",
   "premium": 2.287150628,
