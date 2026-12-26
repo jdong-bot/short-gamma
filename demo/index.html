@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Short Gamma · Jackson Dong</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+<header>
+  <span><b aria-hidden="true">γ</b> Jackson Dong</span>
+  <nav><a href="#game">Hedge game</a><a href="#surface">Volatility surface</a></nav>
+</header>
+<main>
+  <h1>Short Gamma</h1>
+  <p class="intro">How often should you adjust a hedge when every trade costs money?</p>
+  <section id="game" aria-labelledby="gameTitle">
+    <div class="split">
+      <div>
+        <h2 id="gameTitle">Thirty days in 60 seconds</h2>
+        <p>You sold a call for $2.29. In 30 days you owe every dollar the stock finishes above $100.</p>
+        <p>Press Hedge to buy or sell shares to match the target. A closer match limits your exposure to the next move. Each trade costs 0.1%, including the final sale.</p>
+        <div class="buttons">
+          <button id="act">Start round</button>
+          <button class="quiet" id="replay" hidden>Replay path</button>
+          <span id="clock">60s</span>
+        </div>
+        <p id="status" role="status">You start with no shares. Prices change twice a second.</p>
+      </div>
+      <div class="plot">
+        <div class="readout">
+          <div>Stock<strong id="stock">$100.00</strong></div>
+          <div>Target<strong id="target">0.51</strong></div>
+          <div>Shares<strong id="shares">0.00</strong></div>
+          <div>Fees<strong id="fees">$0.00</strong></div>
+        </div>
+        <canvas id="tape" role="img" aria-label="Simulated stock price over 30 days"></canvas>
+        <small id="legend">Example path · Dashed line marks the $100 strike</small>
+      </div>
+    </div>
+    <div id="results" hidden>
+      <h3>Same stock moves, four ways to hedge</h3>
+      <table>
+        <thead><tr><th>Rule</th><th>Net result</th><th>Fees</th><th>Error</th></tr></thead>
+        <tbody id="scores"></tbody>
+      </table>
+      <p>Error is the signed result before fees. The band trades to the nearest edge when shares differ from the target by more than 0.05. Daily and band rules start at the target.</p>
+      <p>Each percentage ranks the number above it against 2,000 simulations of that rule. Higher ranks mean a higher net result, higher fees or a larger absolute error. Ties count half. Your rule repeats your tap times.</p>
+    </div>
+  </section>
+  <section id="surface" class="split" aria-labelledby="surfaceTitle">
+    <div>
+      <h2 id="surfaceTitle">Volatility surface</h2>
+      <p>Higher points mean the option price implies bigger moves. Change the smile or tilt the maturities to see when prices stop making sense together.</p>
+      <form id="controls">
+        <label>Level <output for="level"></output><input id="level" type="range" min=".1" max=".5" step=".01" value=".2"></label>
+        <label>Skew <output for="skew"></output><input id="skew" type="range" min="-.95" max=".95" step=".01" value="-.45"></label>
+        <label>Curvature <output for="curvature"></output><input id="curvature" type="range" min="0" max="5" step=".05" value="1"></label>
+        <label>Term structure <output for="term"></output><input id="term" type="range" min="-1" max="1" step=".05" value="0"></label>
+        <button type="reset" class="quiet">Reset view</button>
+      </form>
+    </div>
+    <div class="plot">
+      <canvas id="mesh" tabindex="0" role="img" aria-label="Implied volatility by log strike over forward and years. Drag or use arrow keys to rotate."></canvas>
+      <small>Drag or use arrow keys to rotate · Red marks the forward</small>
+      <div id="probe">Move over a point to inspect its volatility.</div>
+      <div id="diagnostics" role="status"></div>
+    </div>
+  </section>
+</main>
+<footer>All prices are simulated. This experiment gives no trading advice.</footer>
+</body>
+</html>
