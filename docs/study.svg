@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 454" role="img" aria-labelledby="title desc">
+<title id="title">Trading costs and average loss in the worst 5% of simulations</title>
+<desc id="desc">The 0.05 delta band sits below and left of daily hedging. Each dot is a rule evaluated on the same 50,000 simulated paths.</desc>
+<rect width="680" height="454" fill="white"/>
+<g font-family="system-ui, sans-serif" font-size="14" fill="#181818">
+<text x="28" y="33" font-weight="650" font-size="20">What did the worst 5% of runs cost?</text>
+<text x="28" y="60">Average loss after fees, per option</text>
+<text x="633" y="60" text-anchor="end" font-weight="600">Fixed clock<tspan fill="#d8232a" dx="24">Delta band</tspan></text>
+<path d="M72 361h560" stroke="#ddd"/><text x="61" y="366" text-anchor="end">$0.80</text>
+<path d="M72 303h560" stroke="#ddd"/><text x="61" y="308" text-anchor="end">$1.00</text>
+<path d="M72 245.00000000000003h560" stroke="#ddd"/><text x="61" y="250.00000000000003" text-anchor="end">$1.20</text>
+<path d="M72 187.00000000000003h560" stroke="#ddd"/><text x="61" y="192.00000000000003" text-anchor="end">$1.40</text>
+<path d="M72 129h560" stroke="#ddd"/><text x="61" y="134" text-anchor="end">$1.60</text>
+<text x="72" y="384" text-anchor="middle">$0.15</text>
+<text x="155.00000000000003" y="384" text-anchor="middle">$0.20</text>
+<text x="238" y="384" text-anchor="middle">$0.25</text>
+<text x="321" y="384" text-anchor="middle">$0.30</text>
+<text x="404" y="384" text-anchor="middle">$0.35</text>
+<text x="487" y="384" text-anchor="middle">$0.40</text>
+<text x="570" y="384" text-anchor="middle">$0.45</text>
+<polyline fill="none" stroke="#181818" stroke-width="2" points="147.52,106.55 187.96,170.25 220.93,205.41 275.62,246.63 397.50,287.23 568.19,292.05"/>
+    <circle cx="147.52" cy="106.55" r="4" fill="#181818"><title>10 intervals · cost $0.195 · loss $1.677</title></circle>
+<circle cx="187.96" cy="170.25" r="4" fill="#181818"><title>15 intervals · cost $0.220 · loss $1.458</title></circle>
+<circle cx="220.93" cy="205.41" r="4" fill="#181818"><title>20 intervals · cost $0.240 · loss $1.337</title></circle>
+<circle cx="275.62" cy="246.63" r="4" fill="#181818"><title>30 intervals · cost $0.273 · loss $1.194</title></circle>
+<circle cx="397.50" cy="287.23" r="4" fill="#181818"><title>60 intervals · cost $0.346 · loss $1.054</title></circle>
+<circle cx="568.19" cy="292.05" r="4" fill="#181818"><title>120 intervals · cost $0.449 · loss $1.038</title></circle>
+<polyline fill="none" stroke="#d8232a" stroke-width="2" points="344.38,337.52 286.16,343.73 244.59,341.99 213.30,333.87 188.81,320.72 169.04,303.17 152.70,282.06 127.07,233.31 107.72,179.83 85.92,96.22"/>
+    <circle cx="344.38" cy="337.52" r="4" fill="#d8232a"><title>Band 0.02 · cost $0.314 · loss $0.881</title></circle>
+<circle cx="286.16" cy="343.73" r="4" fill="#d8232a"><title>Band 0.03 · cost $0.279 · loss $0.860</title></circle>
+<circle cx="244.59" cy="341.99" r="4" fill="#d8232a"><title>Band 0.04 · cost $0.254 · loss $0.866</title></circle>
+<circle cx="213.30" cy="333.87" r="4" fill="#d8232a"><title>Band 0.05 · cost $0.235 · loss $0.894</title></circle>
+<circle cx="188.81" cy="320.72" r="4" fill="#d8232a"><title>Band 0.06 · cost $0.220 · loss $0.939</title></circle>
+<circle cx="169.04" cy="303.17" r="4" fill="#d8232a"><title>Band 0.07 · cost $0.208 · loss $0.999</title></circle>
+<circle cx="152.70" cy="282.06" r="4" fill="#d8232a"><title>Band 0.08 · cost $0.199 · loss $1.072</title></circle>
+<circle cx="127.07" cy="233.31" r="4" fill="#d8232a"><title>Band 0.1 · cost $0.183 · loss $1.240</title></circle>
+<circle cx="107.72" cy="179.83" r="4" fill="#d8232a"><title>Band 0.12 · cost $0.172 · loss $1.425</title></circle>
+<circle cx="85.92" cy="96.22" r="4" fill="#d8232a"><title>Band 0.15 · cost $0.158 · loss $1.713</title></circle>
+<text font-weight="600" x="285.6" y="234.6" fill="#181818">Daily</text>
+<text font-weight="600" x="487.2" y="278.1" fill="#181818">4× a day</text>
+<text font-weight="600" x="158.5" y="109.5" fill="#181818">Every 3 days</text>
+<text font-weight="600" x="120.3" y="335.9" fill="#d8232a">0.05 band</text>
+<text x="340" y="411" text-anchor="middle">Average trading fees per option</text>
+<text x="28" y="440" font-size="13" fill="#535353">50,000 simulated paths · 10 basis points per trade · Four slower clocks above $1.80 omitted.</text>
+</g></svg>
