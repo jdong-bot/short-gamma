@@ -49,3 +49,19 @@ test('band trades to edge, zero width equals every tick, no look-ahead', () => {
   assert.throws(() => hedge(path, q, { every: 0 }))
   assert.throws(() => hedge(path, q, { band: -.01 }))
 })
+
+test('short gamma and theta use left-end exposure, fine observations and simple returns', () => {
+  const h = hedge(path, q, { every: 4 })
+  let implied = 0, realised = 0
+  for (let i = 0; i < 4; i++) {
+    const spot = path[i]
+    const { gamma } = blackScholes({ ...q, spot, time: (4-i)/16 })
+    const weight = .5*gamma*spot**2
+    implied += weight*q.vol**2/16
+    realised += weight*(path[i+1]/spot-1)**2
+  }
+  close(h.theta, implied)
+  close(h.gamma, -realised)
+  close(h.varianceEdge, implied-realised)
+  assert.equal(h.varianceEdge, hedge(path, q, { band: .05 }).varianceEdge)
+})

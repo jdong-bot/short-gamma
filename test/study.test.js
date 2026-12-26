@@ -25,3 +25,17 @@ test('paired comparison cancels identical policies and matches pathwise means', 
     assert.ok(Math.abs(row.vsFirst.mean.value - row.mean.value + a.rows[0].mean.value) < 1e-12)
   }
 })
+
+test('a smaller independent run reproduces the diffusion scaling and band trade-off', () => {
+  const time = 30/365
+  const model = { spot: 100, vol: .2, time, steps: 120 }
+  const sale = { strike: 100, vol: .2, time, cost: .001 }
+  const { rows: [daily, frequent, band] } = sweep({
+    model, sale, paths: 3500, seed: 120598, policies: [{ every: 4 }, { every: 1 }, { band: .05 }]
+  })
+  const ratio = daily.grossSd.value/frequent.grossSd.value
+  assert.ok(ratio > 1.8 && ratio < 2.2)
+  assert.ok(Math.abs(daily.grossMean.value) < 4*daily.grossMean.se)
+  assert.ok(band.trades.value > daily.trades.value && band.cost.value < daily.cost.value)
+  assert.ok(band.vsFirst.es05.value + 4*band.vsFirst.es05.se < 0)
+})
