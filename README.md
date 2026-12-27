@@ -38,4 +38,4 @@ With sudden jumps added at the same option price, the worst 5% averaged **$8.02 
 
 This is a research exercise. It makes no claim of trading profit and gives no trading advice.
 
-Built with AI agents directed by Jackson Dong, a student founder and engineer in Sydney. [Method and sources](docs/METHOD.md) · [Site integration](docs/API.md) · [MIT licence](LICENSE)
+Built with AI agents directed by [Jackson Dong](https://jdong.dev) in Sydney. There's a playable version on [his research page](https://jdong.dev/research). [Method and sources](docs/METHOD.md) · [Site integration](docs/API.md) · [MIT licence](LICENSE)
